@@ -1,0 +1,13 @@
+{
+	"admin/quickactions": {
+		"title": "Quick Actions",
+		"order": 25,
+		"action": {
+			"type": "view",
+			"path": "system/quickactions"
+		},
+		"depends": {
+			"acl": [ "luci-app-quickactions" ]
+		}
+	}
+}

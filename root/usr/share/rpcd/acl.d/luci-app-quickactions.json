@@ -1,0 +1,258 @@
+{
+	"luci-app-quickactions": {
+		"description": "Grant UCI, RPC and filesystem access for Quick Actions and Setup Wizard",
+		"read": {
+			"ubus": {
+				"file": [
+					"exec",
+					"list",
+					"read",
+					"stat"
+				],
+				"luci": [
+					"getFeatures",
+					"getInitList",
+					"getThemes"
+				],
+				"luci.quickactions-taskplan": [
+					"*"
+				],
+				"luci.quickactions-failover": [
+					"*"
+				],
+				"luci.quickactions-scripts": [
+					"*"
+				],
+				"luci.quickactions-vlan": [
+					"*"
+				]
+			},
+			"file": {
+				"/etc/nginx/uci.conf": [
+					"stat"
+				],
+				"/tmp/run/quickstart/local.sock": [
+					"stat"
+				],
+				"/tmp/run/routergo/local.sock": [
+					"stat"
+				],
+				"/etc/crontabs/root": [
+					"read"
+				],
+				"/etc/config/hotplug": [
+					"read"
+				],
+				"/etc/quickactions-taskplan/taskplan.log": [
+					"read"
+				],
+				"/etc/quickactions-taskplan/taskplancustomscript": [
+					"read"
+				],
+				"/etc/quickactions-taskplan/taskplancustomscript2": [
+					"read"
+				],
+				"/etc/config/taskplan": [
+					"read"
+				],
+				"/etc/config/wizard": [
+					"read"
+				],
+				"/etc/config/network": [
+					"read"
+				],
+				"/etc/config/firewall": [
+					"read"
+				],
+				"/etc/config/dhcp": [
+					"read"
+				],
+				"/etc/config/wireless": [
+					"read"
+				],
+				"/etc/config/nginx": [
+					"read"
+				],
+				"/etc/config/uhttpd": [
+					"read"
+				],
+				"/etc/config/lighttpd": [
+					"read"
+				],
+				"/tmp/quickactions_wan_down.lock": [
+					"read"
+				],
+				"/tmp/quickactions_wan_fails.count": [
+					"read"
+				],
+				"/tmp/quickactions_wan_oks.count": [
+					"read"
+				],
+				"/etc/quickactions/scripts/*": [
+					"read"
+				],
+				"/etc/quickactions/vlan/*": [
+					"read"
+				],
+				"/etc/quickactions/vlan/templates/*": [
+					"read"
+				],
+				"/etc/quickactions/vlan/generated/*": [
+					"read"
+				],
+				"/usr/bin/ttyd": [
+					"stat"
+				],
+				"/usr/sbin/ttyd": [
+					"stat"
+				]
+			},
+			"uci": [
+				"dhcp",
+				"firewall",
+				"guestwifi",
+				"hotplug",
+				"luci",
+				"network",
+				"nginx",
+				"quickactions",
+				"system",
+				"taskplan",
+				"ttyd",
+				"uhttpd",
+				"wireless",
+				"wizard"
+			]
+		},
+		"write": {
+			"ubus": {
+				"file": [
+					"exec",
+					"read",
+					"write"
+				],
+				"luci": [
+					"setInitAction",
+					"setPassword"
+				],
+				"uci": [
+					"*"
+				],
+				"luci.quickactions-taskplan": [
+					"*"
+				],
+				"luci.quickactions-failover": [
+					"*"
+				],
+				"luci.quickactions-scripts": [
+					"*"
+				],
+				"luci.quickactions-vlan": [
+					"*"
+				]
+			},
+			"file": {
+				"/etc/crontabs/root": [
+					"write"
+				],
+				"/etc/config/hotplug": [
+					"write"
+				],
+				"/etc/quickactions-taskplan/taskplan.log": [
+					"write"
+				],
+				"/etc/quickactions-taskplan/taskplancustomscript": [
+					"write"
+				],
+				"/etc/quickactions-taskplan/taskplancustomscript2": [
+					"write"
+				],
+				"/etc/config/taskplan": [
+					"write"
+				],
+				"/etc/config/wizard": [
+					"write"
+				],
+				"/etc/config/network": [
+					"write"
+				],
+				"/etc/config/firewall": [
+					"write"
+				],
+				"/etc/config/dhcp": [
+					"write"
+				],
+				"/etc/config/wireless": [
+					"write"
+				],
+				"/etc/config/nginx": [
+					"write"
+				],
+				"/etc/config/uhttpd": [
+					"write"
+				],
+				"/etc/config/lighttpd": [
+					"write"
+				],
+				"/etc/quickactions/scripts/*": [
+					"write"
+				],
+				"/etc/quickactions/vlan/*": [
+					"write"
+				],
+				"/etc/quickactions/vlan/templates/*": [
+					"write"
+				],
+				"/etc/quickactions/vlan/generated/*": [
+					"write"
+				]
+			},
+			"uci": [
+				"dhcp",
+				"firewall",
+				"guestwifi",
+				"hotplug",
+				"luci",
+				"network",
+				"nginx",
+				"quickactions",
+				"system",
+				"taskplan",
+				"ttyd",
+				"uhttpd",
+				"wireless",
+				"wizard"
+			],
+			"execute": {
+				"/etc/init.d/cron": [
+					"reload",
+					"restart"
+				],
+				"/etc/init.d/quickactions-hotplug": [
+					"reload",
+					"restart",
+					"start",
+					"stop"
+				],
+				"/etc/init.d/quickactions-taskplan": [
+					"reload",
+					"restart",
+					"start",
+					"stop"
+				],
+				"/etc/init.d/quickactions-wizard": [
+					"reload",
+					"restart",
+					"start",
+					"stop"
+				],
+				"/usr/bin/quickactions-failover": [
+					"off",
+					"on",
+					"status",
+					"test"
+				]
+			}
+		}
+	}
+}
