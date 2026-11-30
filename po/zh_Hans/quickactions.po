@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: luci-app-quickactions\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-30 22:12+0800\n"
-"PO-Revision-Date: 2026-12-01 03:25+0800\n"
+"PO-Revision-Date: 2026-12-01 03:50+0800\n"
 "Last-Translator: Kiddin9\n"
 "Language-Team: Chinese (Simplified) <zh_Hans>\n"
 "Language: zh_Hans\n"
@@ -18,9 +18,6 @@ msgstr "快捷操作"
 msgid "Grant UCI, RPC and filesystem access for Quick Actions and Setup Wizard"
 msgstr "授予快捷操作与快速设置向导访问 UCI、RPC 与文件系统的权限"
 
-msgid "Setup Wizard"
-msgstr "快速设置向导"
-
 msgid "Quickly configure common network, wireless, and system settings."
 msgstr "快速配置常用网络、无线及系统参数。"
 
@@ -32,12 +29,6 @@ msgstr "固件设置"
 
 msgid "Wireless Settings"
 msgstr "无线设置"
-
-msgid "Shortcuts"
-msgstr "域名快捷跳转"
-
-msgid "比如设置google.com的快捷方式为字母g,则在此路由器网络的任何浏览器中输入g/即可访问google.com"
-msgstr "例如将 google.com 的快捷短语设为 g，局域网内任意浏览器输入 g/ 即可直接访问 google.com"
 
 msgid "Auto"
 msgstr "自动"
@@ -150,27 +141,6 @@ msgstr "留空表示无密码开放网络，或输入至少 8 位密码"
 msgid "Wireless key must be between 8 and 64 characters long"
 msgstr "无线密码长度必须在 8 到 64 个字符之间"
 
-msgid "Shortcut"
-msgstr "快捷短语"
-
-msgid "Shortcut phrase cannot be empty"
-msgstr "快捷短语不能为空"
-
-msgid "Only alphanumeric characters, dashes and underscores are allowed"
-msgstr "仅允许包含字母、数字、连字符 (-) 和下划线 (_)"
-
-msgid "Target URL"
-msgstr "目标网址 (URL)"
-
-msgid "Please enter a valid URL starting with http:// or https://"
-msgstr "请输入以 http:// 或 https:// 开头的有效网址"
-
-msgid "Comments"
-msgstr "备注说明"
-
-msgid "Optional"
-msgstr "可选"
-
 msgid "There are no changes to apply"
 msgstr "没有需要应用的更改"
 
@@ -186,7 +156,7 @@ msgstr "正在应用新配置（免回滚确认），将在"
 msgid "seconds..."
 msgstr "秒后自动跳转至新地址…"
 
-msgid "提示：更改网段后，若未能自动加载新页面，请尝试重新插拔网线或断开重连 Wi-Fi，以获取新网段的 IP 地址。"
+msgid "Tip: After changing the LAN subnet, if the new page does not load automatically, reconnect the Ethernet cable or Wi-Fi to obtain an IP address in the new subnet."
 msgstr "提示：更改网段后，若未能自动加载新页面，请尝试重新插拔网线或断开重连 Wi-Fi，以获取新网段的 IP 地址。"
 
 msgid "Redirect Now"
@@ -213,7 +183,7 @@ msgstr "保存配置出错："
 msgid "Guest Wi-Fi"
 msgstr "访客 Wi-Fi"
 
-msgid "A user interface for easily creating and management isolated Wi-Fi networks for guests, each with its own access point, DHCP, and firewall rules."
+msgid "Easily create and manage isolated guest Wi-Fi networks, each with its own access point, DHCP pool, and firewall rules."
 msgstr "轻松创建和管理相互隔离的访客 Wi-Fi 网络，自动配置独立的无线接入点、DHCP 地址池及防火墙规则。"
 
 msgid "Guest networks"
@@ -375,8 +345,8 @@ msgstr "随机生成"
 msgid "Forwarding destination zone"
 msgstr "转发目标区域"
 
-msgid "Firewall zone guest traffic is forwarded to (usually \"wan\"). Pick an existing zone from the list or fill out the &lt;em&gt;-- custom --&lt;/em&gt; field to enter one manually."
-msgstr "访客流量允许转发到的目标防火墙区域（通常为 \"wan\"）。可从列表中选择已有区域，或选择 &lt;em&gt;-- 自定义 --&lt;/em&gt; 手动填写。"
+msgid "Firewall zone to which guest traffic is forwarded (usually \"wan\"). Select an existing zone or enter a custom zone name."
+msgstr "访客流量允许转发到的目标防火墙区域（通常为 \"wan\"）。可从列表中选择已有区域，或手动输入自定义区域名称。"
 
 msgid "Input"
 msgstr "入站数据"
@@ -402,8 +372,8 @@ msgstr "路由器主动发往访客的流量策略。建议设为“接受”，
 msgid "Forward"
 msgstr "转发"
 
-msgid "Traffic passing between guests and other networks/zones (e.g. LAN). Keep this REJECT or DROP to isolate guests from your LAN. ACCEPT would allow guests to reach other networks."
-msgstr "访客与其他网络/区域（如 LAN）之间的转发策略。请保持“拒绝”或“丢弃”以隔离内网；若设为“接受”将允许访客访问其他网络。"
+msgid "Intra-zone traffic forwarding within this guest zone. Keep this set to REJECT or DROP to block forwarding between interfaces in this zone."
+msgstr "该访客防火墙区域内部的接口间转发策略。请保持“拒绝”或“丢弃”以阻断区域内接口互访。"
 
 msgid "DHCP rule ports"
 msgstr "DHCP 规则端口"
@@ -495,7 +465,7 @@ msgstr "未检测到已安装的主题"
 msgid "Language Switcher:"
 msgstr "语言切换："
 
-msgid "No essential buttons configured. Expand Panel Settings below to add buttons."
+msgid "No essential buttons configured. Expand \"Customize Panel Buttons\" below to add buttons."
 msgstr "尚未配置常用操作按钮，请展开下方“自定义面板按钮”进行添加。"
 
 msgid "Error"
@@ -558,6 +528,36 @@ msgstr "修改密码"
 msgid "Discard unsaved changes to this tab?"
 msgstr "确定放弃当前标签页未保存的更改吗？"
 
+msgid "Customize Panel Buttons"
+msgstr "自定义面板按钮"
+
+msgid "Shortcuts"
+msgstr "域名快捷跳转"
+
+msgid "For example, set the shortcut \"g\" for https://google.com, then enter \"g/\" in any browser on this LAN to jump directly to google.com."
+msgstr "例如将 https://google.com 的快捷短语设为 g，局域网内任意浏览器地址栏输入 g/ 即可直接跳转访问 google.com。"
+
+msgid "Shortcut"
+msgstr "快捷短语"
+
+msgid "Shortcut phrase cannot be empty"
+msgstr "快捷短语不能为空"
+
+msgid "Only alphanumeric characters, dashes and underscores are allowed"
+msgstr "仅允许包含字母、数字、连字符 (-) 和下划线 (_)"
+
+msgid "Target URL"
+msgstr "目标网址 (URL)"
+
+msgid "Please enter a valid URL starting with http:// or https://"
+msgstr "请输入以 http:// 或 https:// 开头的有效网址"
+
+msgid "Comments"
+msgstr "备注说明"
+
+msgid "Optional"
+msgstr "可选"
+
 msgid "WPA2/WPA3 mixed"
 msgstr "WPA2/WPA3 混合模式"
 
@@ -600,8 +600,8 @@ msgstr "状态"
 msgid "Mode"
 msgstr "模式"
 
-msgid "Network"
-msgstr "网络"
+msgid "Attached network"
+msgstr "绑定网络"
 
 msgid "disabled"
 msgstr "已禁用"
@@ -636,8 +636,8 @@ msgstr "已禁用服务"
 msgid "(none)"
 msgstr "（无）"
 
-msgid "Order"
-msgstr "顺序"
+msgid "Start priority"
+msgstr "启动顺序"
 
 msgid "Service Name"
 msgstr "服务名称"
@@ -652,7 +652,7 @@ msgid "OFF"
 msgstr "已关闭"
 
 msgid "Start"
-msgstr "开始"
+msgstr "启动"
 
 msgid "Restart"
 msgstr "重启"
@@ -699,8 +699,8 @@ msgstr "紧急 (1)"
 msgid "Silent (0)"
 msgstr "静默 (0)"
 
-msgid "Last 50 log lines"
-msgstr "最新系统日志"
+msgid "Last 100 log lines"
+msgstr "最近 100 行日志"
 
 msgid "System Log Level"
 msgstr "系统日志级别"
@@ -711,8 +711,8 @@ msgstr "当前级别：%s（数值越小，记录的日志越少）。"
 msgid "Done"
 msgstr "完成"
 
-msgid "Log level set to %s — reloading..."
-msgstr "日志级别已设为 %s，正在重载配置…"
+msgid "Log level set to %s — reloading service..."
+msgstr "日志级别已设为 %s，正在重载日志服务…"
 
 msgid "Apply"
 msgstr "应用"
@@ -726,8 +726,8 @@ msgstr "日志查看器"
 msgid "Restart Cron"
 msgstr "重启 Cron"
 
-msgid "Last 50 lines"
-msgstr "最新日志"
+msgid "Last 100 lines"
+msgstr "最近 100 行"
 
 msgid "Errors"
 msgstr "错误日志"
@@ -846,7 +846,7 @@ msgstr "（暂无 bridge-vlan 条目）"
 msgid "Interfaces"
 msgstr "网络接口"
 
-msgid "Proto"
+msgid "Protocol"
 msgstr "协议"
 
 msgid "IP address"
@@ -857,6 +857,9 @@ msgstr "DHCP 地址池"
 
 msgid "Interface"
 msgstr "接口"
+
+msgid "Start offset"
+msgstr "起始偏移量"
 
 msgid "Limit"
 msgstr "分配上限"
@@ -869,9 +872,6 @@ msgstr "包含网络"
 
 msgid "Wireless"
 msgstr "无线网络"
-
-msgid "Attached network"
-msgstr "绑定网络"
 
 msgid "OpenWrt DSA (this router)"
 msgstr "OpenWrt DSA（本机应用）"
@@ -912,17 +912,11 @@ msgstr "带标签 (Tagged)"
 msgid "Interface name"
 msgstr "接口名称"
 
-msgid "Protocol"
-msgstr "协议"
-
 msgid "Static"
 msgstr "静态地址"
 
 msgid "None"
 msgstr "无"
-
-msgid "Start offset"
-msgstr "起始偏移量"
 
 msgid "Client limit"
 msgstr "分配数量上限"
@@ -1053,12 +1047,6 @@ msgstr "修改已暂存。"
 msgid "Bridge-VLANs"
 msgstr "网桥 VLAN (bridge-vlan)"
 
-msgid "VLAN"
-msgstr "VLAN"
-
-msgid "IP"
-msgstr "IP 地址"
-
 msgid "Save & Apply all VLAN changes"
 msgstr "保存并应用所有 VLAN 更改"
 
@@ -1131,8 +1119,8 @@ msgstr "确定删除模板“%s”吗？"
 msgid "Delete"
 msgstr "删除"
 
-msgid "No generated scripts yet. Use Generate CLI in the Wizard."
-msgstr "暂无已生成的 CLI 脚本，可在“配置向导”或“导入配置”中生成 CLI。"
+msgid "No generated scripts yet. Generate CLI from the Wizard or Import subtab."
+msgstr "暂无已生成的 CLI 脚本，可在“配置向导”或“导入配置”子页中生成 CLI。"
 
 msgid "View"
 msgstr "查看"
@@ -1371,52 +1359,52 @@ msgstr "开启后每天约产生 1440 条日志，非调试排错时建议保持
 msgid "Last log line"
 msgstr "最新日志"
 
-msgid "Scheduled Reboot"
+msgid "Reboot System"
 msgstr "重启系统"
 
-msgid "Scheduled Poweroff"
+msgid "Power Off"
 msgstr "关闭电源"
 
-msgid "Scheduled ReNetwork"
+msgid "Restart Network"
 msgstr "重启网络"
 
-msgid "Scheduled RestartSamba"
+msgid "Restart Samba"
 msgstr "重启 Samba"
 
-msgid "Scheduled Restartwan"
+msgid "Restart WAN"
 msgstr "重启 WAN 口"
 
-msgid "Scheduled Restartlan"
+msgid "Restart LAN"
 msgstr "重启 LAN 口"
 
-msgid "Scheduled Closewan"
+msgid "Stop WAN"
 msgstr "关闭 WAN 口"
 
-msgid "Scheduled Clearmem"
+msgid "Drop Memory Caches"
 msgstr "释放内存缓存"
 
-msgid "Scheduled Sysfree"
+msgid "Clean Temp Caches & Reboot"
 msgstr "清理临时缓存并重启"
 
-msgid "Scheduled DisReconn"
+msgid "Reconnect WAN if Offline"
 msgstr "断网重连"
 
-msgid "Scheduled DisRereboot"
+msgid "Reboot if Offline"
 msgstr "断网重启"
 
-msgid "Scheduled Restartmwan3"
+msgid "Check & Restart MWAN3"
 msgstr "检测并重启 MWAN3"
 
-msgid "Scheduled Wifiup"
+msgid "Enable Wi-Fi"
 msgstr "开启 Wi-Fi"
 
-msgid "Scheduled Wifidown"
+msgid "Disable Wi-Fi"
 msgstr "关闭 Wi-Fi"
 
-msgid "Scheduled Customscript"
+msgid "Custom Script 1"
 msgstr "自定义脚本 1"
 
-msgid "Scheduled Customscript2"
+msgid "Custom Script 2"
 msgstr "自定义脚本 2"
 
 msgid "Preset & Boot Tasks"
@@ -1431,19 +1419,19 @@ msgstr "定时任务"
 msgid "Remarks"
 msgstr "备注"
 
-msgid "Scheduled Type"
+msgid "Task Type"
 msgstr "任务类型"
 
-msgid "Month(0~11)"
+msgid "Month (1–12)"
 msgstr "月份 (1~12)"
 
-msgid "Week Day(0~6)"
+msgid "Weekday (0–6)"
 msgstr "星期 (0~6)"
 
-msgid "Hour(0~23)"
+msgid "Hour (0–23)"
 msgstr "小时 (0~23)"
 
-msgid "Minute(0~59)"
+msgid "Minute (0–59)"
 msgstr "分钟 (0~59)"
 
 msgid "Startup Tasks"
@@ -1452,23 +1440,23 @@ msgstr "开机任务"
 msgid "Startup Type"
 msgstr "启动任务类型"
 
-msgid "Delayed Start(seconds)"
+msgid "Startup Delay (seconds)"
 msgstr "延迟启动（秒）"
 
 msgid "Custom Task Scripts"
 msgstr "自定义任务脚本"
 
-msgid "Edit Custom Script"
+msgid "Edit Custom Script 1"
 msgstr "编辑自定义脚本 1"
 
-msgid "Shell commands for [Customscript] task type"
-msgstr "选择“自定义脚本 1”任务类型时执行的 Shell 命令"
+msgid "Shell commands executed for the \"Custom Script 1\" task type."
+msgstr "选择“自定义脚本 1”任务类型时执行的 Shell 命令。"
 
-msgid "Edit Custom Script2"
+msgid "Edit Custom Script 2"
 msgstr "编辑自定义脚本 2"
 
-msgid "Shell commands for [Customscript2] task type"
-msgstr "选择“自定义脚本 2”任务类型时执行的 Shell 命令"
+msgid "Shell commands executed for the \"Custom Script 2\" task type."
+msgstr "选择“自定义脚本 2”任务类型时执行的 Shell 命令。"
 
 msgid "Reverse Order"
 msgstr "倒序显示"
@@ -1520,6 +1508,9 @@ msgstr "执行时间"
 
 msgid "Crontab"
 msgstr "计划任务"
+
+msgid "Delete this cron entry?\n\n%s"
+msgstr "确定删除以下计划任务吗？\n\n%s"
 
 msgid "Step interval (*/N)"
 msgstr "按间隔执行 (*/N)"
@@ -1728,6 +1719,9 @@ msgstr "保存并应用热插拔配置"
 msgid "Failover"
 msgstr "故障转移"
 
+msgid "Network"
+msgstr "网络"
+
 msgid "System"
 msgstr "系统"
 
@@ -1800,8 +1794,8 @@ msgstr "已赋予可执行权限 (chmod 755)"
 msgid "Make executable"
 msgstr "赋予可执行权限 (chmod 755)"
 
-msgid "Info"
-msgstr "信息"
+msgid "Details"
+msgstr "详情"
 
 msgid "Running %s..."
 msgstr "正在运行 %s…"
@@ -1869,8 +1863,8 @@ msgstr "确定强制重连吗？\n\n此操作会终止所有 ttyd 会话并重�
 msgid "Reconnected"
 msgstr "重连成功"
 
-msgid "Terminal service restarted. If blank, click Reconnect again."
-msgstr "终端服务已重启。如果画面仍为空白，请再次点击“强制重连”。"
+msgid "Terminal service restarted. If blank, click Force Reconnect again."
+msgstr "终端服务已重启。若画面仍为空白，请再次点击“强制重连”。"
 
 msgid "↻ Force Reconnect"
 msgstr "↻ 强制重连"
@@ -1986,8 +1980,11 @@ msgstr "警告"
 msgid "Notice"
 msgstr "通知"
 
+msgid "Info"
+msgstr "信息"
+
 msgid "Command"
-msgstr "命令"
+msgstr "启动命令"
 
 msgid "Command to run in the shell"
 msgstr "终端会话启动时执行的命令"
@@ -2034,7 +2031,7 @@ msgstr "系统信息"
 msgid "Network Diagnostics"
 msgstr "网络诊断"
 
-msgid "WiFi Management"
+msgid "Wi-Fi Management"
 msgstr "Wi-Fi 管理"
 
 msgid "Firewall / Routing"
@@ -2085,11 +2082,17 @@ msgstr "系统软件包概览"
 msgid "Quick Actions Configuration"
 msgstr "快捷操作配置"
 
+msgid "Manage custom quick action buttons and navigation links. Use Order field to control sequence (lower = first)."
+msgstr "管理常用操作按钮与快捷导航链接，通过“显示顺序”字段控制排列先后（数值越小越靠前）。"
+
 msgid "Essential Buttons"
 msgstr "常用操作按钮"
 
-msgid "Reorder field controls display order."
-msgstr "通过“顺序”字段控制按钮的显示先后。"
+msgid "Lower Order values appear first."
+msgstr "“显示顺序”数值越小排列越靠前。"
+
+msgid "Order"
+msgstr "显示顺序"
 
 msgid "Button Label"
 msgstr "按钮名称"
@@ -2112,98 +2115,8 @@ msgstr "配置可一键跳转至其他 LuCI 管理页面的快捷按钮。"
 msgid "LuCI Path"
 msgstr "LuCI 页面路径"
 
-msgid "Quick Panel"
-msgstr "快捷面板"
-
-msgid "Network & Wireless"
-msgstr "网络与无线"
-
-msgid "Network Management"
-msgstr "网络管理"
-
-msgid "Automation"
-msgstr "自动化与定时"
-
-msgid "Terminal & Scripts"
-msgstr "终端与脚本"
-
-msgid "Commands & Scripts"
-msgstr "命令与脚本"
-
-msgid "Services & Logs"
-msgstr "服务与日志"
-
-msgid "Guest WiFi"
-msgstr "访客 Wi-Fi"
-
-msgid "WAN Failover"
-msgstr "多线故障转移"
-
-msgid "Crontab Builder"
-msgstr "计划任务生成器"
-
-msgid "Hotplug & Monitor"
-msgstr "热插拔与监测"
-
-msgid "Web Terminal"
-msgstr "Web 终端"
-
-msgid "Quick Command"
-msgstr "快捷命令"
-
-msgid "Script Manager"
-msgstr "脚本管理"
-
-msgid "System Services"
-msgstr "系统服务"
-
-msgid "System Logs"
-msgstr "系统日志"
-
-msgid "Package Dependencies"
-msgstr "软件包依赖"
-
-msgid "Discard ALL pending UCI changes?"
-msgstr "确定放弃所有待提交的 UCI 更改吗？"
-
-msgid "Discard All"
-msgstr "全部放弃"
-
-msgid "Save & Apply All"
-msgstr "全部保存并应用"
-
-msgid "Setup Wizard, Live Status & System Controls"
-msgstr "快速设置向导、状态监测与系统快捷控制"
-
-msgid "Reboot Router"
-msgstr "重启路由器"
-
-msgid "Shutdown"
-msgstr "关机"
-
-msgid "WiFi Off/On"
-msgstr "Wi-Fi 开关"
-
-msgid "Clear LuCI Cache"
-msgstr "清理 LuCI 缓存"
-
-msgid "Download Config Backup"
-msgstr "生成配置备份"
-
-msgid "Firewall"
-msgstr "防火墙"
-
-msgid "Customize Panel Buttons"
-msgstr "自定义面板按钮"
-
-msgid "Manage custom quick action buttons and navigation links. Use Order field to control sequence (lower = first)."
-msgstr "管理常用操作按钮与快捷导航链接，通过“顺序”字段控制排列先后（数值越小越靠前）。"
-
-msgid "Advanced Edit"
-msgstr "高级编辑"
-
-msgid "Configuration documents are directly edited unless you know what you are doing, please do not easily modify these configuration documents. Incorrect configuration may result in errors such as inability to power on"
-msgstr "直接编辑系统底层配置文件：除非您非常清楚自己在做什么，否则请勿随意修改这些配置文件！错误的配置可能导致网络中断甚至无法开机等严重故障。"
+msgid "Direct raw configuration editor. Do not modify these files unless you know what you are doing — invalid syntax or settings may break network connectivity or prevent the router from booting."
+msgstr "直接编辑系统底层配置文件：除非您非常清楚自己在做什么，否则请勿随意修改！错误的语法或配置可能导致网络中断甚至无法正常启动。"
 
 msgid "No editable configuration files found on this device."
 msgstr "当前设备上未找到可编辑的配置文件。"
@@ -2211,17 +2124,8 @@ msgstr "当前设备上未找到可编辑的配置文件。"
 msgid "Unmodified"
 msgstr "未修改"
 
-msgid "Unsaved changes"
-msgstr "有未保存更改"
-
 msgid "Find text..."
 msgstr "查找内容…"
-
-msgid "Find"
-msgstr "查找"
-
-msgid "Wrap lines"
-msgstr "自动换行"
 
 msgid "Restore Backup"
 msgstr "恢复上次备份"
@@ -2231,6 +2135,9 @@ msgstr "重新读取"
 
 msgid "%d lines · %d bytes"
 msgstr "%d 行 · %d 字节"
+
+msgid "Unsaved changes"
+msgstr "有未保存更改"
 
 msgid "Text \"%s\" not found."
 msgstr "未找到“%s”。"
@@ -2274,8 +2181,98 @@ msgstr "已恢复备份"
 msgid "Restored backup for %s and restarted %s."
 msgstr "已恢复 %s 的备份并触发 %s 重启生效。"
 
-msgid "The starting number symbol (#) or each line of the semicolon (;) is considered a comment; Remove (;) and enable the specified option."
-msgstr "每行开头的井号 (#) 或分号 (;) 视为注释；删除注释符号即可启用对应配置项。"
+msgid "Find"
+msgstr "查找"
+
+msgid "Wrap lines"
+msgstr "自动换行"
+
+msgid "Lines starting with \"#\" or \";\" are treated as comments. Remove the leading comment symbol to enable an option."
+msgstr "以井号 (#) 或分号 (;) 开头的行视为注释；删除行首注释符号即可启用对应配置项。"
+
+msgid "Setup Wizard"
+msgstr "快速设置向导"
+
+msgid "Quick Panel"
+msgstr "快捷面板"
+
+msgid "Network & Wireless"
+msgstr "网络与无线"
+
+msgid "Network Management"
+msgstr "网络管理"
+
+msgid "Automation"
+msgstr "自动化与定时"
+
+msgid "Terminal & Scripts"
+msgstr "终端与脚本"
+
+msgid "Commands & Scripts"
+msgstr "命令与脚本"
+
+msgid "Services & Logs"
+msgstr "服务与日志"
+
+msgid "Advanced Edit"
+msgstr "高级编辑"
+
+msgid "WAN Failover"
+msgstr "多线故障转移"
+
+msgid "Crontab Builder"
+msgstr "计划任务生成器"
+
+msgid "Hotplug & Monitor"
+msgstr "热插拔与监测"
+
+msgid "Web Terminal"
+msgstr "Web 终端"
+
+msgid "Quick Command"
+msgstr "快捷命令"
+
+msgid "Script Manager"
+msgstr "脚本管理"
+
+msgid "System Services"
+msgstr "系统服务"
+
+msgid "System Logs"
+msgstr "系统日志"
+
+msgid "Package Dependencies"
+msgstr "软件包依赖"
+
+msgid "Discard ALL pending UCI changes?"
+msgstr "确定放弃所有待提交的 UCI 更改吗？"
+
+msgid "Discard All"
+msgstr "全部放弃"
+
+msgid "Save & Apply All"
+msgstr "全部保存并应用"
+
+msgid "Setup Wizard, Network Management, Automation & System Tools"
+msgstr "集快速设置向导、网络管理、自动化任务与系统工具于一体"
+
+msgid "Reboot Router"
+msgstr "重启路由器"
+
+msgid "Shutdown"
+msgstr "关机"
+
+msgid "WiFi Off/On"
+msgstr "Wi-Fi 开关"
+
+msgid "Clear LuCI Cache"
+msgstr "清理 LuCI 缓存"
+
+msgid "Download Config Backup"
+msgstr "生成配置备份"
+
+msgid "Firewall"
+msgstr "防火墙"
 
 msgid "dnsmasq"
 msgstr "DNS 配置 (dnsmasq)"
@@ -2322,14 +2319,11 @@ msgstr "Nginx 配置"
 msgid "DDNS-GO"
 msgstr "DDNS-GO"
 
-msgid "SMARTDNS"
-msgstr "SmartDNS"
-
-msgid "BYPASS"
-msgstr "Bypass"
+msgid "PassWall"
+msgstr "PassWall"
 
 msgid "openclash"
 msgstr "OpenClash"
 
-msgid "PassWall"
-msgstr "PassWall"
+msgid "SMARTDNS"
+msgstr "SmartDNS"
