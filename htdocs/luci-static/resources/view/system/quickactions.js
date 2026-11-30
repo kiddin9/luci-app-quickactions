@@ -186,6 +186,26 @@ function ensureScopedStyles() {
 		'  background: var(--qa-surface); border: 1px solid var(--qa-border);',
 		'  border-radius: 8px; padding: 16px; margin-bottom: 16px;',
 		'}',
+		'.qa-root .qa-card .cbi-section { margin: 0; padding: 0; border: none; background: transparent; box-shadow: none; }',
+		'.qa-root .qa-card .cbi-section > h3 { margin: 0 0 6px 0; font-size: 1.05em; }',
+		'.qa-root .qa-danger-banner {',
+		'  background: rgba(220, 53, 69, 0.09); border: 1px solid rgba(220, 53, 69, 0.38);',
+		'  color: #b91c1c; border-radius: 8px; padding: 12px 16px; margin-bottom: 16px;',
+		'  font-size: 0.92em; font-weight: 600; line-height: 1.5;',
+		'}',
+		':root[data-darkmode="true"] .qa-root .qa-danger-banner {',
+		'  background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.42); color: #fca5a5;',
+		'}',
+		'.qa-root .qa-code-editor {',
+		'  width: 100%; min-height: 440px; box-sizing: border-box; resize: vertical;',
+		'  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;',
+		'  font-size: 13px; line-height: 1.5; tab-size: 4;',
+		'  padding: 12px 14px; border-radius: 6px; border: 1px solid var(--qa-border);',
+		'  background: var(--qa-surface); color: inherit;',
+		'}',
+		'.qa-root .qa-code-editor:focus {',
+		'  outline: none; border-color: var(--qa-accent); box-shadow: 0 0 0 2px rgba(30, 144, 255, 0.18);',
+		'}',
 		'.qa-root .qa-banner {',
 		'  background: var(--qa-surface-alt); border: 1px solid var(--qa-border-accent);',
 		'  border-radius: 8px; padding: 12px 16px; margin-bottom: 16px; font-size: 0.92em; line-height: 1.5;',
@@ -245,7 +265,6 @@ function ensureScopedStyles() {
 
 var SetupWizardModule = baseclass.extend({
 	initialValues: null,
-	initialShortcuts: null,
 	originalLanIp: null,
 	hasWireless: false,
 	hasNginx: false,
@@ -345,16 +364,7 @@ var SetupWizardModule = baseclass.extend({
 		this.initialValues = Object.assign({}, sys);
 		this.originalLanIp = sys.lan_ipaddr;
 
-		var shortcuts = uci.sections('wizard', 'shortcuts') || [];
-		this.initialShortcuts = shortcuts.map(function(sec) {
-			return {
-				shortcut: sec.shortcut || '',
-				to_url: sec.to_url || '',
-				comments: sec.comments || ''
-			};
-		});
-
-		var m = new form.Map('wizard', _('Setup Wizard'), _('Quickly configure common network, wireless, and system settings.'));
+		var m = new form.Map('wizard', '', _('Quickly configure common network, wireless, and system settings.'));
 		var s = m.section(form.NamedSection, 'default', 'wizard');
 		s.anonymous = true;
 		s.addremove = false;
@@ -363,8 +373,6 @@ var SetupWizardModule = baseclass.extend({
 		s.tab('firmware', _('Firmware Settings'));
 		if (this.hasWireless)
 			s.tab('wifisetup', _('Wireless Settings'));
-		if (this.hasNginx)
-			s.tab('shortcuts', _('Shortcuts'), _('比如设置google.com的快捷方式为字母g,则在此路由器网络的任何浏览器中输入g/即可访问google.com'));
 
 		var landingChoices = {
 			'': _('Auto'),
@@ -432,37 +440,6 @@ var SetupWizardModule = baseclass.extend({
 			optMap[f.id] = opt;
 		});
 
-		if (this.hasNginx) {
-			var so = s.taboption('shortcuts', form.SectionValue, '_shortcuts', form.GridSection, 'shortcuts', null, _('Shortcuts'));
-			var ss = so.subsection;
-			ss.addremove = true;
-			ss.anonymous = true;
-			ss.sortable = true;
-
-			var o_sc = ss.option(form.Value, 'shortcut', _('Shortcut'));
-			o_sc.rmempty = false;
-			o_sc.placeholder = 'g';
-			o_sc.validate = function(section_id, value) {
-				if (!value) return _('Shortcut phrase cannot be empty');
-				if (!/^[a-zA-Z0-9_-]+$/.test(value))
-					return _('Only alphanumeric characters, dashes and underscores are allowed');
-				return true;
-			};
-
-			var o_url = ss.option(form.Value, 'to_url', _('Target URL'));
-			o_url.rmempty = false;
-			o_url.placeholder = 'https://example.com';
-			o_url.validate = function(section_id, value) {
-				if (value && /^https?:\/\/.+/i.test(value))
-					return true;
-				return _('Please enter a valid URL starting with http:// or https://');
-			};
-
-			var o_comm = ss.option(form.Value, 'comments', _('Comments'));
-			o_comm.optional = true;
-			o_comm.placeholder = _('Optional');
-		}
-
 		this.map = m;
 		this.fields = fields;
 		this.optMap = optMap;
@@ -494,16 +471,7 @@ var SetupWizardModule = baseclass.extend({
 				return !isEqual(cur[id], self.initialValues[id]);
 			});
 
-			var curShortcuts = (uci.sections('wizard', 'shortcuts') || []).map(function(sec) {
-				return {
-					shortcut: sec.shortcut || '',
-					to_url: sec.to_url || '',
-					comments: sec.comments || ''
-				};
-			});
-			var shortcutsChanged = JSON.stringify(curShortcuts) !== JSON.stringify(self.initialShortcuts);
-
-			if (changed.length === 0 && !shortcutsChanged) {
+			if (changed.length === 0) {
 				notifyToast(null, _('There are no changes to apply'), 'info', 4000);
 				return false;
 			}
@@ -663,7 +631,6 @@ var SetupWizardModule = baseclass.extend({
 				uci.set('wizard', 'default', 'coremark', cur.coremark);
 
 			self.initialValues = Object.assign({}, cur);
-			self.initialShortcuts = curShortcuts;
 
 			return uci.save().then(function() {
 				return true;
@@ -1530,7 +1497,7 @@ function canonLangCode(code) {
 
 return view.extend({
 	pollInterval: 5,
-	designStyle: '3d',
+	hasNginx: false,
 	installedThemes: [],
 	installedLanguages: [],
 	activeTab: 'wizard',
@@ -1594,9 +1561,8 @@ return view.extend({
 			var hasTtyd = !!(res[6] || res[7]);
 
 			self.hasWireless = !!wizData.hasWireless;
+			self.hasNginx = !!wizData.hasNginx;
 			self.hasTtyd = hasTtyd;
-			self.pollInterval = Math.max(parseInt(uci.get('quickactions', 'global', 'poll_interval'), 10) || 5, 2);
-			self.designStyle = uci.get('quickactions', 'global', 'design_style') || '3d';
 
 			// Resolve installed themes directly from UCI luci.themes (identical to LuCI System -> Language and Style,
 			// preserving virtual template variants such as BootstrapDark & BootstrapLight while excluding app asset dirs)
@@ -1657,6 +1623,7 @@ return view.extend({
 			return {
 				wizData: wizData,
 				hasWireless: !!wizData.hasWireless,
+				hasNginx: !!wizData.hasNginx,
 				hasTtyd: hasTtyd
 			};
 		});
@@ -1899,7 +1866,6 @@ return view.extend({
 			return self.hasWireless || s['.name'] !== 'wifi_toggle';
 		});
 		secs.sort(function(a, b) { return (parseInt(a.order, 10) || 999) - (parseInt(b.order, 10) || 999); });
-		var is3d = (uci.get('quickactions', 'global', 'design_style') || this.designStyle || '3d') === '3d';
 		var essGrid = E('div', { 'style': 'display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;' });
 
 		if (secs.length === 0) {
@@ -1915,7 +1881,7 @@ return view.extend({
 				var style = 'padding:12px 10px;font-size:0.92em;font-weight:bold;cursor:pointer;text-align:center;' +
 					'color:#ffffff;background-color:#1e90ff;box-shadow:0 3px 6px rgba(0,0,0,0.12);' +
 					'word-wrap:break-word;white-space:normal;line-height:1.35;flex:1;';
-				style += is3d ? 'border-radius:8px;border:none;border-bottom:4px solid #197ad9;' : 'border-radius:5px;border:1px solid rgba(0,0,0,0.1);';
+				style += 'border-radius:8px;border:none;border-bottom:4px solid #197ad9;';
 
 				var btn = E('button', { 'class': 'btn cbi-button', 'style': style, 'data-executing': 'false' },
 					(icon ? icon + '  ' : '') + _(label));
@@ -2043,14 +2009,62 @@ return view.extend({
 			pwCard
 		]);
 
-		// 4. Collapsible Panel Button & Global Settings Customizer
-		return this.renderConfigForm().then(function(cfgNode) {
+		// 4. Domain Quick Redirects (Shortcuts — shown when Nginx UCI is available) + Panel Button Customizer
+		return Promise.all([
+			self.hasNginx
+				? L.resolveDefault(uci.load('wizard'), null).then(function() { return self.renderShortcutsForm(); })
+				: Promise.resolve(null),
+			self.renderConfigForm()
+		]).then(function(subNodes) {
+			var scFormNode = subNodes[0];
+			var cfgNode = subNodes[1];
+			var domainShortcutsCard = null;
+
+			if (scFormNode) {
+				domainShortcutsCard = E('div', { 'class': 'qa-card' }, [
+					scFormNode,
+					E('div', { 'class': 'qa-page-actions' }, [
+						E('button', {
+							'class': 'btn cbi-button cbi-button-reset',
+							'click': function() {
+								if (!confirm(_('Discard unsaved changes to this tab?'))) return;
+								try { uci.unload('wizard'); } catch (e) {}
+								L.resolveDefault(uci.load('wizard'), null).then(function() {
+									self.switchTab('dashboard');
+								});
+							}
+						}, _('Reset')),
+						E('button', {
+							'class': 'btn cbi-button cbi-button-save',
+							'click': ui.createHandlerFn(self, function() {
+								return self.shortcutsMap.save().then(function() {
+									self.refreshPendingCount();
+									self.switchTab('dashboard');
+									notifyToast(_('Saved'), _('Configuration saved to memory. Use Save & Apply to commit.'), 'info', 4000);
+								});
+							})
+						}, _('Save')),
+						E('button', {
+							'class': 'btn cbi-button cbi-button-apply important',
+							'click': ui.createHandlerFn(self, function() {
+								return self.shortcutsMap.save().then(function() {
+									return ui.changes.apply(false);
+								}).then(function() {
+									self.refreshPendingCount();
+									self.switchTab('dashboard');
+								});
+							})
+						}, _('Save & Apply'))
+					])
+				]);
+			}
+
 			var cfgDetails = E('details', {
 				'class': 'qa-card',
 				'open': openConfig ? 'open' : null
 			}, [
 				E('summary', { 'style': 'cursor:pointer;font-weight:700;color:var(--qa-accent);user-select:none;' },
-					'⚙️ ' + _('Customize Panel Buttons & Settings')),
+					'⚙️ ' + _('Customize Panel Buttons')),
 				E('div', { 'style': 'padding-top:12px;' }, [
 					cfgNode,
 					E('div', { 'class': 'qa-page-actions' }, [
@@ -2068,7 +2082,6 @@ return view.extend({
 							'class': 'btn cbi-button cbi-button-save',
 							'click': ui.createHandlerFn(self, function() {
 								return self.configMap.save().then(function() {
-									self.designStyle = uci.get('quickactions', 'global', 'design_style') || '3d';
 									self.refreshPendingCount();
 									self.switchTab('dashboard/config');
 									notifyToast(_('Saved'), _('Configuration saved to memory. Use Save & Apply to commit.'), 'info', 4000);
@@ -2079,7 +2092,6 @@ return view.extend({
 							'class': 'btn cbi-button cbi-button-apply important',
 							'click': ui.createHandlerFn(self, function() {
 								return self.configMap.save().then(function() {
-									self.designStyle = uci.get('quickactions', 'global', 'design_style') || '3d';
 									return ui.changes.apply(false);
 								}).then(function() {
 									self.refreshPendingCount();
@@ -2091,8 +2103,47 @@ return view.extend({
 				])
 			]);
 
-			return E('div', {}, [appearanceCard, essentialCard, splitRow, cfgDetails]);
+			var cards = [appearanceCard, essentialCard, splitRow];
+			if (domainShortcutsCard)
+				cards.push(domainShortcutsCard);
+			cards.push(cfgDetails);
+			return E('div', {}, cards);
 		});
+	},
+
+	renderShortcutsForm: function() {
+		var m = new form.Map('wizard');
+		var ss = m.section(form.GridSection, 'shortcuts', _('Shortcuts'),
+			_('比如设置google.com的快捷方式为字母g,则在此路由器网络的任何浏览器中输入g/即可访问google.com'));
+		ss.addremove = true;
+		ss.anonymous = true;
+		ss.sortable = true;
+
+		var o_sc = ss.option(form.Value, 'shortcut', _('Shortcut'));
+		o_sc.rmempty = false;
+		o_sc.placeholder = 'g';
+		o_sc.validate = function(section_id, value) {
+			if (!value) return _('Shortcut phrase cannot be empty');
+			if (!/^[a-zA-Z0-9_-]+$/.test(value))
+				return _('Only alphanumeric characters, dashes and underscores are allowed');
+			return true;
+		};
+
+		var o_url = ss.option(form.Value, 'to_url', _('Target URL'));
+		o_url.rmempty = false;
+		o_url.placeholder = 'https://example.com';
+		o_url.validate = function(section_id, value) {
+			if (value && /^https?:\/\/.+/i.test(value))
+				return true;
+			return _('Please enter a valid URL starting with http:// or https://');
+		};
+
+		var o_comm = ss.option(form.Value, 'comments', _('Comments'));
+		o_comm.optional = true;
+		o_comm.placeholder = _('Optional');
+
+		this.shortcutsMap = m;
+		return m.render();
 	},
 
 	// ------------------------------------------------------------------------
@@ -4845,18 +4896,12 @@ return view.extend({
 	},
 
 	// ------------------------------------------------------------------------
-	// Tab 17: Configuration
+	// Panel Button Configuration (Essential Buttons & Navigation Shortcuts)
 	// ------------------------------------------------------------------------
 	renderConfigForm: function() {
 		var m = new form.Map('quickactions', _('Quick Actions Configuration'),
-			_('Manage all sections. Use Order field to control sequence (lower = first).'));
-
-		var s = m.section(form.NamedSection, 'global', 'settings', _('Global Settings'));
-		s.anonymous = true;
-		var o = s.option(form.Value, 'poll_interval', _('Polling Interval (seconds)'));
-		o.datatype = 'and(uinteger,min(2))'; o.placeholder = '5';
-		o = s.option(form.ListValue, 'design_style', _('Button Style'));
-		o.value('flat', _('Modern Flat')); o.value('3d', _('Tactile 3D')); o.default = '3d';
+			_('Manage custom quick action buttons and navigation links. Use Order field to control sequence (lower = first).'));
+		var o;
 
 		var s2 = m.section(form.GridSection, 'essential', _('Essential Buttons'), _('Reorder field controls display order.'));
 		s2.anonymous = true; s2.addremove = true;
@@ -4875,6 +4920,323 @@ return view.extend({
 
 		this.configMap = m;
 		return m.render();
+	},
+
+	// ------------------------------------------------------------------------
+	// Advanced Edit Tab (Direct System Configuration File Editor)
+	// ------------------------------------------------------------------------
+	renderAdvancedEdit: function(initialFileId) {
+		var self = this;
+		var rpcList    = rpc.declare({ object: 'luci.quickactions-advedit', method: 'list', expect: { '': {} } });
+		var rpcRead    = rpc.declare({ object: 'luci.quickactions-advedit', method: 'read', params: ['id'], expect: { '': {} } });
+		var rpcWrite   = rpc.declare({ object: 'luci.quickactions-advedit', method: 'write', params: ['id', 'content'], expect: { '': {} } });
+		var rpcRestore = rpc.declare({ object: 'luci.quickactions-advedit', method: 'restore_backup', params: ['id'], expect: { '': {} } });
+
+		function normalizeFileId(raw) {
+			var id = String(raw || '').trim();
+			if (id.length > 4 && id.slice(-4) === 'conf')
+				id = id.slice(0, -4);
+			if (id === 'netwrok')
+				id = 'network';
+			return id;
+		}
+
+		return L.resolveDefault(rpcList(), {}).then(function(res) {
+			var files = (res && Array.isArray(res.files)) ? res.files : [];
+			var warningBanner = E('div', { 'class': 'qa-danger-banner' },
+				'⚠️ ' + _('Configuration documents are directly edited unless you know what you are doing, please do not easily modify these configuration documents. Incorrect configuration may result in errors such as inability to power on'));
+
+			if (!files.length) {
+				return E('div', {}, [
+					warningBanner,
+					E('div', { 'class': 'qa-card' }, [
+						E('p', { 'style': 'color:var(--qa-muted);margin:0;' }, _('No editable configuration files found on this device.'))
+					])
+				]);
+			}
+
+			var fileById = {};
+			files.forEach(function(f) { fileById[f.id] = f; });
+
+			var requested = normalizeFileId(initialFileId);
+			var currentId = fileById[requested] ? requested : files[0].id;
+			var origContent = '';
+			var isDirty = false;
+			var isSaving = false;
+			var searchCursor = 0;
+
+			self._activeSubMap = self._activeSubMap || {};
+			self._activeSubMap['advedit'] = currentId;
+
+			var pillBar = E('div', { 'class': 'qa-subbar', 'style': 'display:flex;flex-wrap:wrap;' });
+			var pillMap = {};
+
+			var pathCode = E('code', { 'style': 'font-size:0.92em;font-weight:700;' }, '');
+			var metaSpan = E('span', { 'style': 'font-size:0.84em;color:var(--qa-muted);' }, '');
+			var dirtyBadge = E('span', { 'class': 'gw-badge gw-badge-off' }, _('Unmodified'));
+			var descText = E('p', { 'style': 'margin:6px 0 10px 0;font-size:0.9em;color:var(--qa-muted);' }, '');
+
+			var searchInput = E('input', {
+				'type': 'text',
+				'class': 'cbi-input-text',
+				'placeholder': _('Find text...'),
+				'style': 'max-width:190px;padding:4px 8px;font-size:0.86em;'
+			});
+			var wrapCb = E('input', { 'type': 'checkbox' });
+
+			var editor = E('textarea', {
+				'id': 'qa-advedit-textarea',
+				'class': 'cbi-input-textarea qa-code-editor',
+				'rows': '22',
+				'wrap': 'off',
+				'spellcheck': 'false',
+				'autocapitalize': 'off',
+				'autocorrect': 'off'
+			});
+
+			var restoreBtn = E('button', {
+				'class': 'btn cbi-button cbi-button-neutral',
+				'style': 'display:none;'
+			}, _('Restore Backup'));
+
+			var reloadBtn = E('button', {
+				'class': 'btn cbi-button cbi-button-reset'
+			}, _('Reload'));
+
+			var saveBtn = E('button', {
+				'class': 'btn cbi-button cbi-button-apply important'
+			}, _('Save & Apply'));
+
+			function updateStats() {
+				var val = editor.value || '';
+				var lines = val.length ? val.split('\n').length : 0;
+				isDirty = (val !== origContent);
+				metaSpan.textContent = _('%d lines · %d bytes').format(lines, val.length);
+				dirtyBadge.className = 'gw-badge ' + (isDirty ? 'gw-badge-on' : 'gw-badge-off');
+				dirtyBadge.textContent = isDirty ? _('Unsaved changes') : _('Unmodified');
+			}
+
+			function findNext() {
+				var needle = searchInput.value;
+				if (!needle) return;
+				var hay = editor.value || '';
+				var idx = hay.toLowerCase().indexOf(needle.toLowerCase(), searchCursor);
+				if (idx === -1 && searchCursor > 0)
+					idx = hay.toLowerCase().indexOf(needle.toLowerCase(), 0);
+				if (idx === -1) {
+					notifyToast(null, _('Text "%s" not found.').format(needle), 'info', 2500);
+					return;
+				}
+				searchCursor = idx + needle.length;
+				if (typeof editor.focus === 'function') editor.focus();
+				if (typeof editor.setSelectionRange === 'function')
+					editor.setSelectionRange(idx, idx + needle.length);
+			}
+
+			searchInput.addEventListener('keydown', function(ev) {
+				if (ev.key === 'Enter') {
+					ev.preventDefault();
+					findNext();
+				} else {
+					searchCursor = 0;
+				}
+			});
+
+			wrapCb.addEventListener('change', function() {
+				editor.setAttribute('wrap', wrapCb.checked ? 'soft' : 'off');
+				editor.style.whiteSpace = wrapCb.checked ? 'pre-wrap' : 'pre';
+			});
+
+			editor.addEventListener('input', updateStats);
+			editor.addEventListener('keydown', function(ev) {
+				if ((ev.ctrlKey || ev.metaKey) && (ev.key === 's' || ev.key === 'S')) {
+					ev.preventDefault();
+					doSave();
+					return;
+				}
+				if (ev.key === 'Tab' && !ev.ctrlKey && !ev.metaKey && !ev.altKey) {
+					ev.preventDefault();
+					var start = editor.selectionStart || 0;
+					var end = editor.selectionEnd || 0;
+					var val = editor.value || '';
+					editor.value = val.slice(0, start) + '\t' + val.slice(end);
+					editor.selectionStart = editor.selectionEnd = start + 1;
+					updateStats();
+				}
+			});
+
+			function loadFile(id, updateHash, forceDiscard) {
+				var normId = normalizeFileId(id);
+				if (!fileById[normId]) normId = files[0].id;
+				if (!forceDiscard && isDirty && normId !== currentId) {
+					var prevFile = fileById[currentId];
+					if (!confirm(_('Discard unsaved changes in %s?').format(prevFile ? prevFile.label : currentId)))
+						return Promise.resolve();
+				}
+
+				currentId = normId;
+				self._activeSubMap['advedit'] = currentId;
+				searchCursor = 0;
+
+				Object.keys(pillMap).forEach(function(k) {
+					pillMap[k].classList.toggle('is-active', k === currentId);
+				});
+
+				if (updateHash !== false) {
+					try {
+						var targetHash = '#advedit/' + currentId;
+						if (window.location.hash !== targetHash && window.history && window.history.replaceState)
+							window.history.replaceState(null, '', targetHash);
+					} catch (e) {}
+				}
+
+				var fInfo = fileById[currentId];
+				pathCode.textContent = fInfo.path;
+				descText.textContent = _('This page edits %s. Saving changes will automatically restart %s to take effect.').format(fInfo.path, fInfo.service);
+				editor.disabled = true;
+
+				return L.resolveDefault(rpcRead(currentId), {}).then(function(r) {
+					editor.disabled = false;
+					if (!r || r.ok === false || r.error) {
+						notifyToast(_('Error'), (r && r.error) ? r.error : _('Failed to read file'), 'danger');
+						return;
+					}
+					origContent = (r.content != null) ? String(r.content) : '';
+					editor.value = origContent;
+					fInfo.has_backup = r.has_backup ? 1 : 0;
+					restoreBtn.style.display = fInfo.has_backup ? '' : 'none';
+					updateStats();
+				});
+			}
+
+			function doSave() {
+				if (isSaving) return Promise.resolve();
+				var fInfo = fileById[currentId];
+				if (!fInfo) return Promise.resolve();
+
+				isSaving = true;
+				saveBtn.disabled = true;
+
+				return L.resolveDefault(rpcWrite(currentId, editor.value), {}).then(function(r) {
+					isSaving = false;
+					saveBtn.disabled = false;
+
+					if (!r || r.ok === false) {
+						notifyToast(_('Save Failed'), (r && r.error) ? r.error : _('Failed to save configuration file'), 'danger');
+						return;
+					}
+					if (!r.changed) {
+						origContent = editor.value;
+						updateStats();
+						notifyToast(null, _('There are no changes to apply'), 'info', 3500);
+						return;
+					}
+
+					var normalizedSaved = editor.value;
+					if (normalizedSaved.length > 0 && normalizedSaved.slice(-1) !== '\n')
+						normalizedSaved += '\n';
+					origContent = normalizedSaved;
+					editor.value = normalizedSaved;
+					fInfo.has_backup = 1;
+					restoreBtn.style.display = '';
+					updateStats();
+
+					if (fInfo.uci_pkg) {
+						try { uci.unload(fInfo.uci_pkg); } catch (e) {}
+					}
+					self.refreshPendingCount();
+					notifyToast(_('Saved & Applied'), _('Saved %s and restarted %s.').format(fInfo.path, fInfo.service), 'info', 4500);
+				}).catch(function(err) {
+					isSaving = false;
+					saveBtn.disabled = false;
+					notifyToast(_('Error'), (err && err.message) ? err.message : String(err), 'danger');
+				});
+			}
+
+			reloadBtn.addEventListener('click', function() {
+				if (isDirty && !confirm(_('Discard unsaved changes and reload from disk?')))
+					return;
+				loadFile(currentId, false, true);
+			});
+
+			restoreBtn.addEventListener('click', function() {
+				var fInfo = fileById[currentId];
+				if (!fInfo || !fInfo.has_backup) return;
+				if (!confirm(_('Restore previous backup of %s and restart %s?').format(fInfo.path, fInfo.service)))
+					return;
+
+				L.resolveDefault(rpcRestore(currentId), {}).then(function(r) {
+					if (!r || r.ok === false) {
+						notifyToast(_('Restore Failed'), (r && r.error) ? r.error : _('Failed to restore backup'), 'danger');
+						return;
+					}
+					origContent = (r.content != null) ? String(r.content) : '';
+					editor.value = origContent;
+					updateStats();
+					if (fInfo.uci_pkg) {
+						try { uci.unload(fInfo.uci_pkg); } catch (e) {}
+					}
+					self.refreshPendingCount();
+					notifyToast(_('Restored'), _('Restored backup for %s and restarted %s.').format(fInfo.path, fInfo.service), 'info', 4500);
+				});
+			});
+
+			saveBtn.addEventListener('click', doSave);
+
+			files.forEach(function(f) {
+				var p = E('div', {
+					'class': 'qa-pill' + (f.id === currentId ? ' is-active' : ''),
+					'click': function() { loadFile(f.id, true, false); }
+				}, _(f.label));
+				pillMap[f.id] = p;
+				pillBar.appendChild(p);
+			});
+
+			self._hubSelectFn = self._hubSelectFn || {};
+			self._hubSelectFn['advedit'] = function(subId, updateHash) {
+				return loadFile(subId, updateHash, false);
+			};
+
+			return loadFile(currentId, true, true).then(function() {
+				var editorCard = E('div', { 'class': 'qa-card' }, [
+					E('div', { 'style': 'display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;' }, [
+						E('div', { 'style': 'display:flex;align-items:center;gap:10px;flex-wrap:wrap;' }, [
+							pathCode,
+							dirtyBadge,
+							metaSpan
+						]),
+						E('div', { 'style': 'display:flex;align-items:center;gap:8px;flex-wrap:wrap;' }, [
+							searchInput,
+							E('button', {
+								'type': 'button',
+								'class': 'btn cbi-button',
+								'style': 'padding:3px 10px;font-size:0.84em;',
+								'click': findNext
+							}, _('Find')),
+							E('label', { 'style': 'display:inline-flex;align-items:center;gap:5px;font-size:0.85em;cursor:pointer;user-select:none;' }, [
+								wrapCb,
+								_('Wrap lines')
+							])
+						])
+					]),
+					descText,
+					editor,
+					E('p', { 'style': 'margin:8px 0 0 0;font-size:0.86em;color:var(--qa-muted);' },
+						_('The starting number symbol (#) or each line of the semicolon (;) is considered a comment; Remove (;) and enable the specified option.')),
+					E('div', { 'class': 'qa-page-actions' }, [
+						reloadBtn,
+						restoreBtn,
+						saveBtn
+					])
+				]);
+
+				return E('div', {}, [
+					warningBanner,
+					E('div', {}, [pillBar]),
+					editorCard
+				]);
+			});
+		});
 	},
 
 	// ------------------------------------------------------------------------
@@ -4941,20 +5303,23 @@ return view.extend({
 
 		var wizData = (data && data.wizData) || {};
 		var hasWireless = !!(data && data.hasWireless != null ? data.hasWireless : wizData.hasWireless);
+		var hasNginx = !!(data && data.hasNginx != null ? data.hasNginx : wizData.hasNginx);
 		var hasTtyd = !!(data && data.hasTtyd != null ? data.hasTtyd : this.hasTtyd);
 		this.hasWireless = hasWireless;
+		this.hasNginx = hasNginx;
 		this.hasTtyd = hasTtyd;
 		this._activeSubMap = this._activeSubMap || {};
 		this._hubSelectFn = {};
 
-		// Streamlined 6-Tab Architecture (adapts labels & sub-items dynamically to WiFi / ttyd availability)
+		// Streamlined 7-Tab Architecture (adapts labels & sub-items dynamically to WiFi / ttyd availability)
 		var tabs = [
 			{ id: 'wizard',     label: _('Setup Wizard') },
 			{ id: 'dashboard',  label: _('Quick Panel') },
 			{ id: 'network',    label: hasWireless ? _('Network & Wireless') : _('Network Management') },
 			{ id: 'automation', label: _('Automation') },
 			{ id: 'terminal',   label: hasTtyd ? _('Terminal & Scripts') : _('Commands & Scripts') },
-			{ id: 'system',     label: _('Services & Logs') }
+			{ id: 'system',     label: _('Services & Logs') },
+			{ id: 'advedit',    label: _('Advanced Edit') }
 		];
 		var knownIds = tabs.map(function(t) { return t.id; });
 
@@ -4963,6 +5328,8 @@ return view.extend({
 			'essential':    { tab: 'dashboard',  sub: '' },
 			'tools':        { tab: 'dashboard',  sub: '' },
 			'config':       { tab: 'dashboard',  sub: 'config' },
+			'shortcuts':    { tab: 'dashboard',  sub: '' },
+			'advancededit': { tab: 'advedit',    sub: '' },
 			'guestwifi':    { tab: 'network',    sub: 'guestwifi' },
 			'wireless':     { tab: 'network',    sub: 'wireless' },
 			'vlan':         { tab: 'network',    sub: 'vlan' },
@@ -5080,6 +5447,9 @@ return view.extend({
 							{ id: 'logs',     label: _('System Logs'),          render: function() { return self.renderLogs(); } },
 							{ id: 'packages', label: _('Package Dependencies'), render: function() { return self.renderDependencies(); } }
 						], sub || 'services');
+
+					case 'advedit':
+						return self.renderAdvancedEdit(sub);
 				}
 			}).then(function(node) {
 				if (self.activeTab === id && node)

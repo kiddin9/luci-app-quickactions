@@ -1,9 +1,5 @@
 package quickactions
 
-config settings 'global'
-	option poll_interval '5'
-	option design_style '3d'
-
 config failover 'failover'
 	option enabled '0'
 	option primary 'wan'

@@ -25,6 +25,9 @@
 				],
 				"luci.quickactions-vlan": [
 					"*"
+				],
+				"luci.quickactions-advedit": [
+					"*"
 				]
 			},
 			"file": {
@@ -148,6 +151,9 @@
 					"*"
 				],
 				"luci.quickactions-vlan": [
+					"*"
+				],
+				"luci.quickactions-advedit": [
 					"*"
 				]
 			},

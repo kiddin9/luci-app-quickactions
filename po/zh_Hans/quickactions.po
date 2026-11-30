@@ -504,20 +504,8 @@ msgstr "错误"
 msgid "No command"
 msgstr "未配置命令"
 
-msgid ""
-"Confirm: %s\n"
-"\n"
-"Command:\n"
-"%s\n"
-"\n"
-"Proceed?"
-msgstr ""
-"确认执行：%s\n"
-"\n"
-"命令：\n"
-"%s\n"
-"\n"
-"确定继续吗？"
+msgid "Confirm: %s\n\nCommand:\n%s\n\nProceed?"
+msgstr "确认执行：%s\n\n命令：\n%s\n\n确定继续吗？"
 
 msgid "Running"
 msgstr "正在运行"
@@ -566,9 +554,6 @@ msgstr "密码修改成功。"
 
 msgid "Change Password"
 msgstr "修改密码"
-
-msgid "Customize Panel Buttons & Settings"
-msgstr "自定义面板按钮与全局参数"
 
 msgid "Discard unsaved changes to this tab?"
 msgstr "确定放弃当前标签页未保存的更改吗？"
@@ -957,23 +942,11 @@ msgstr "— 无 —"
 msgid "Existing SSID"
 msgstr "现有 SSID"
 
-msgid ""
-"Apply with 90-second rollback?\n"
-"\n"
-"If you lose access, the network will auto-restore after 90 seconds."
-msgstr ""
-"确定以 90 秒自动回滚模式应用吗？\n"
-"\n"
-"若操作后失联，系统将在 90 秒后自动恢复原网络配置。"
+msgid "Apply with 90-second rollback?\n\nIf you lose access, the network will auto-restore after 90 seconds."
+msgstr "确定以 90 秒自动回滚模式应用吗？\n\n若操作后失联，系统将在 90 秒后自动恢复原网络配置。"
 
-msgid ""
-"Apply this VLAN plan to the router?\n"
-"\n"
-"A snapshot will be taken first. Network will reload."
-msgstr ""
-"确定将此 VLAN 方案应用到本机吗？\n"
-"\n"
-"应用前会自动创建快照，随后将重载网络。"
+msgid "Apply this VLAN plan to the router?\n\nA snapshot will be taken first. Network will reload."
+msgstr "确定将此 VLAN 方案应用到本机吗？\n\n应用前会自动创建快照，随后将重载网络。"
 
 msgid "Apply failed: %s"
 msgstr "应用失败：%s"
@@ -1215,14 +1188,8 @@ msgstr "大小"
 msgid "Note"
 msgstr "备注"
 
-msgid ""
-"Restore from %s?\n"
-"\n"
-"Network will reload."
-msgstr ""
-"确定从快照 %s 恢复吗？\n"
-"\n"
-"恢复后网络将会重载。"
+msgid "Restore from %s?\n\nNetwork will reload."
+msgstr "确定从快照 %s 恢复吗？\n\n恢复后网络将会重载。"
 
 msgid "Restored."
 msgstr "已恢复配置。"
@@ -1650,14 +1617,8 @@ msgstr "生成的 Crontab 条目："
 msgid "Please enter the command"
 msgstr "请输入要执行的命令。"
 
-msgid ""
-"Add this cron entry?\n"
-"\n"
-"%s"
-msgstr ""
-"确定添加以下计划任务吗？\n"
-"\n"
-"%s"
+msgid "Add this cron entry?\n\n%s"
+msgstr "确定添加以下计划任务吗？\n\n%s"
 
 msgid "Duplicate"
 msgstr "重复条目"
@@ -1872,22 +1833,8 @@ msgstr "🔒 需要登录验证"
 msgid "Terminal (ttyd):"
 msgstr "终端 (ttyd)："
 
-msgid ""
-"⚠️ WARNING: Enable root auto-login?\n"
-"\n"
-"This changes ttyd command to /bin/sh. Anyone who can reach port %s gets a root shell without credentials.\n"
-"\n"
-"Ensure ttyd is bound to loopback or LAN-only and your network is trusted.\n"
-"\n"
-"Proceed?"
-msgstr ""
-"⚠️ 警告：确定开启 root 免密自动登录吗？\n"
-"\n"
-"此操作会将 ttyd 启动命令改为 /bin/sh，任何可访问端口 %s 的人无需密码即可直接获取 root Shell 权限。\n"
-"\n"
-"请确保 ttyd 仅绑定到本机回环或受信任的局域网接口。\n"
-"\n"
-"确定继续吗？"
+msgid "⚠️ WARNING: Enable root auto-login?\n\nThis changes ttyd command to /bin/sh. Anyone who can reach port %s gets a root shell without credentials.\n\nEnsure ttyd is bound to loopback or LAN-only and your network is trusted.\n\nProceed?"
+msgstr "⚠️ 警告：确定开启 root 免密自动登录吗？\n\n此操作会将 ttyd 启动命令改为 /bin/sh，任何可访问端口 %s 的人无需密码即可直接获取 root Shell 权限。\n\n请确保 ttyd 仅绑定到本机回环或受信任的局域网接口。\n\n确定继续吗？"
 
 msgid "Auto-login enabled"
 msgstr "开启自动登录"
@@ -1916,14 +1863,8 @@ msgstr "⚠️ 混合内容被拦截："
 msgid "ttyd is configured with SSL but you access LuCI over HTTP. The browser will refuse to load the terminal."
 msgstr "ttyd 已启用 SSL，但当前是通过 HTTP 访问 LuCI，浏览器会阻止加载嵌入式终端。"
 
-msgid ""
-"Force reconnect?\n"
-"\n"
-"This kills all ttyd sessions and restarts the service. Any open terminal in another tab will be disconnected."
-msgstr ""
-"确定强制重连吗？\n"
-"\n"
-"此操作会终止所有 ttyd 会话并重启服务，其他标签页中已打开的终端也会断开连接。"
+msgid "Force reconnect?\n\nThis kills all ttyd sessions and restarts the service. Any open terminal in another tab will be disconnected."
+msgstr "确定强制重连吗？\n\n此操作会终止所有 ttyd 会话并重启服务，其他标签页中已打开的终端也会断开连接。"
 
 msgid "Reconnected"
 msgstr "重连成功"
@@ -2072,14 +2013,8 @@ msgstr "直接执行命令"
 msgid "Run shell commands as root."
 msgstr "以 root 权限执行 Shell 命令。"
 
-msgid ""
-"Run this command?\n"
-"\n"
-"%s"
-msgstr ""
-"确定执行以下命令吗？\n"
-"\n"
-"%s"
+msgid "Run this command?\n\n%s"
+msgstr "确定执行以下命令吗？\n\n%s"
 
 msgid "Command executing..."
 msgstr "命令执行中…"
@@ -2149,24 +2084,6 @@ msgstr "系统软件包概览"
 
 msgid "Quick Actions Configuration"
 msgstr "快捷操作配置"
-
-msgid "Manage all sections. Use Order field to control sequence (lower = first)."
-msgstr "集中管理各项快捷按钮与映射规则，通过“排序”字段控制显示顺序（数值越小越靠前）。"
-
-msgid "Global Settings"
-msgstr "全局设置"
-
-msgid "Polling Interval (seconds)"
-msgstr "状态轮询间隔（秒）"
-
-msgid "Button Style"
-msgstr "按钮风格"
-
-msgid "Modern Flat"
-msgstr "现代扁平"
-
-msgid "Tactile 3D"
-msgstr "立体 3D"
 
 msgid "Essential Buttons"
 msgstr "常用操作按钮"
@@ -2276,3 +2193,140 @@ msgstr "生成配置备份"
 msgid "Firewall"
 msgstr "防火墙"
 
+msgid "Customize Panel Buttons"
+msgstr "自定义面板按钮"
+
+msgid "Manage custom quick action buttons and navigation links. Use Order field to control sequence (lower = first)."
+msgstr "管理常用快捷按钮与页面跳转链接，通过“排序”字段控制显示顺序（数值越小越靠前）。"
+
+msgid "Advanced Edit"
+msgstr "高级编辑"
+
+msgid "Configuration documents are directly edited unless you know what you are doing, please do not easily modify these configuration documents. Incorrect configuration may result in errors such as inability to power on"
+msgstr "直接编辑系统底层配置文件：除非您非常清楚自己在做什么，否则请勿随意修改这些配置文件！错误的配置可能导致网络中断甚至无法开机等严重故障。"
+
+msgid "No editable configuration files found on this device."
+msgstr "当前设备上未找到可编辑的配置文件。"
+
+msgid "Unmodified"
+msgstr "未修改"
+
+msgid "Unsaved changes"
+msgstr "有未保存更改"
+
+msgid "Find text..."
+msgstr "查找内容…"
+
+msgid "Find"
+msgstr "查找"
+
+msgid "Wrap lines"
+msgstr "自动换行"
+
+msgid "Restore Backup"
+msgstr "恢复上次备份"
+
+msgid "Reload"
+msgstr "重新读取"
+
+msgid "%d lines · %d bytes"
+msgstr "%d 行 · %d 字节"
+
+msgid "Text \"%s\" not found."
+msgstr "未找到“%s”。"
+
+msgid "Discard unsaved changes in %s?"
+msgstr "确定放弃在 %s 中未保存的修改吗？"
+
+msgid "This page edits %s. Saving changes will automatically restart %s to take effect."
+msgstr "当前正在编辑配置文件 %s，保存修改后将自动重启 %s 服务生效。"
+
+msgid "Failed to read file"
+msgstr "读取配置文件失败"
+
+msgid "Save Failed"
+msgstr "保存失败"
+
+msgid "Failed to save configuration file"
+msgstr "保存配置文件失败"
+
+msgid "Saved & Applied"
+msgstr "已保存并生效"
+
+msgid "Saved %s and restarted %s."
+msgstr "已保存 %s 并触发 %s 重启生效。"
+
+msgid "Discard unsaved changes and reload from disk?"
+msgstr "确定放弃未保存的更改并从磁盘重新读取吗？"
+
+msgid "Restore previous backup of %s and restart %s?"
+msgstr "确定恢复 %s 修改前的备份并重启 %s 吗？"
+
+msgid "Restore Failed"
+msgstr "恢复备份失败"
+
+msgid "Failed to restore backup"
+msgstr "恢复备份文件失败"
+
+msgid "Restored"
+msgstr "已恢复备份"
+
+msgid "Restored backup for %s and restarted %s."
+msgstr "已恢复 %s 的备份并触发 %s 重启生效。"
+
+msgid "The starting number symbol (#) or each line of the semicolon (;) is considered a comment; Remove (;) and enable the specified option."
+msgstr "每行开头的井号 (#) 或分号 (;) 视为注释；删除注释符号即可启用对应配置项。"
+
+msgid "dnsmasq"
+msgstr "DNS 配置 (dnsmasq)"
+
+msgid "network"
+msgstr "网络配置 (network)"
+
+msgid "wireless"
+msgstr "无线配置 (wireless)"
+
+msgid "hosts"
+msgstr "Hosts 映射"
+
+msgid "arpbind"
+msgstr "ARP 绑定"
+
+msgid "firewall"
+msgstr "防火墙 (firewall)"
+
+msgid "mwan3"
+msgstr "负载均衡 (mwan3)"
+
+msgid "DHCP"
+msgstr "DHCP 配置"
+
+msgid "DDNS"
+msgstr "动态域名 (DDNS)"
+
+msgid "parentcontrol"
+msgstr "家长控制"
+
+msgid "autotimeset"
+msgstr "定时设置"
+
+msgid "wolplus"
+msgstr "网络唤醒 (WoL)"
+
+msgid "socat"
+msgstr "端口转发 (Socat)"
+
+msgid "NGINX"
+msgstr "Nginx 服务"
+
+msgid "DDNS-GO"
+msgstr "DDNS-GO"
+
+msgid "SMARTDNS"
+msgstr "SmartDNS"
+
+msgid "BYPASS"
+msgstr "Bypass"
+
+msgid "openclash"
+msgstr "OpenClash"
