@@ -128,10 +128,6 @@ start_service() {
 	reload_services
 }
 
-reload_service() {
-	start
-}
-
 stop_service() {
 	SHORTCUT_DIRTY=0
 	clean_shortcuts
