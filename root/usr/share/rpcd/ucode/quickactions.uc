@@ -1367,14 +1367,6 @@ const ADVEDIT_TARGETS = [
 		reload: '[ -x /etc/init.d/ddns-go ] && /etc/init.d/ddns-go restart'
 	},
 	{
-		id: 'smartdns',
-		label: 'SMARTDNS',
-		path: '/etc/config/smartdns',
-		uci_pkg: 'smartdns',
-		service: 'smartdns',
-		reload: '[ -x /etc/init.d/smartdns ] && /etc/init.d/smartdns restart'
-	},
-	{
 		id: 'passwall',
 		label: 'PassWall',
 		path: '/etc/config/passwall',
@@ -1389,6 +1381,14 @@ const ADVEDIT_TARGETS = [
 		uci_pkg: 'openclash',
 		service: 'openclash',
 		reload: '[ -x /etc/init.d/openclash ] && /etc/init.d/openclash restart'
+	},
+	{
+		id: 'smartdns',
+		label: 'SMARTDNS',
+		path: '/etc/config/smartdns',
+		uci_pkg: 'smartdns',
+		service: 'smartdns',
+		reload: '[ -x /etc/init.d/smartdns ] && /etc/init.d/smartdns restart'
 	}
 ];
 
