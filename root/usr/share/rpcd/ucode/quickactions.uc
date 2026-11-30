@@ -1375,12 +1375,12 @@ const ADVEDIT_TARGETS = [
 		reload: '[ -x /etc/init.d/smartdns ] && /etc/init.d/smartdns restart'
 	},
 	{
-		id: 'bypass',
-		label: 'BYPASS',
-		path: '/etc/config/bypass',
-		uci_pkg: 'bypass',
-		service: 'bypass',
-		reload: '[ -x /etc/init.d/bypass ] && /etc/init.d/bypass restart'
+		id: 'passwall',
+		label: 'PassWall',
+		path: '/etc/config/passwall',
+		uci_pkg: 'passwall',
+		service: 'passwall',
+		reload: '[ -x /etc/init.d/passwall ] && /etc/init.d/passwall restart'
 	},
 	{
 		id: 'openclash',
