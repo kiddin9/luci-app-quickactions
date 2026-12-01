@@ -2327,3 +2327,222 @@ msgstr "OpenClash"
 
 msgid "SMARTDNS"
 msgstr "SmartDNS"
+
+msgid "System Control"
+msgstr "系统控制"
+
+msgid "RAM Status"
+msgstr "内存状态"
+
+msgid "Auto-refreshes every 5 seconds"
+msgstr "每 5 秒自动刷新"
+
+msgid "Used RAM / Cached & Buffered RAM / Free RAM"
+msgstr "已使用内存 / 缓存与缓冲区 / 空闲内存"
+
+msgid "Total RAM"
+msgstr "总内存"
+
+msgid "Physical memory"
+msgstr "物理总容量"
+
+msgid "Used RAM"
+msgstr "已使用内存"
+
+msgid "Active processes & kernel"
+msgstr "活跃进程与内核占用"
+
+msgid "Cached RAM"
+msgstr "已缓存内存"
+
+msgid "Reclaimable buffers & cache"
+msgstr "可回收的缓冲区与缓存"
+
+msgid "Available RAM"
+msgstr "可用内存"
+
+msgid "Free RAM"
+msgstr "空闲内存"
+
+msgid "ZRam / Swap"
+msgstr "ZRam / 交换空间"
+
+msgid "Swap"
+msgstr "交换空间"
+
+msgid "used"
+msgstr "已用"
+
+msgid "PageCache + Dentries & Inodes (Recommended)"
+msgstr "释放页缓存 + 目录项与索引节点（推荐）"
+
+msgid "PageCache Only (Light)"
+msgstr "仅释放页缓存（轻量）"
+
+msgid "Dentries & Inodes Only"
+msgstr "仅释放目录项与索引节点"
+
+msgid "Compact memory fragmentation"
+msgstr "整理内存碎片"
+
+msgid "Cycle non-ZRam Swap (safe check)"
+msgstr "安全回收非 ZRam 交换分区"
+
+msgid "Release RAM"
+msgstr "释放内存"
+
+msgid "Releasing..."
+msgstr "正在释放…"
+
+msgid "Failed to release RAM."
+msgstr "释放内存失败。"
+
+msgid "RAM release completed: Available RAM %s → %s (%s)"
+msgstr "内存释放完成：可用内存 %s → %s（%s）"
+
+msgid "Power Control"
+msgstr "电源控制"
+
+msgid "Warning: There are unsaved changes that will get lost on reboot!"
+msgstr "警告：当前存在未保存的 UCI 配置更改，重启或关机后将会丢失！"
+
+msgid "Normal Reboot"
+msgstr "普通重启"
+
+msgid "Gracefully stop services, sync disks, and restart the operating system."
+msgstr "正常停止各项服务、同步磁盘缓存并重启系统。"
+
+msgid "Force Reboot"
+msgstr "强制重启"
+
+msgid "Sync disks and force immediate kernel restart (reboot -f) if services hang."
+msgstr "同步磁盘后直接触发内核强制重启（reboot -f），适用于服务卡死无法正常重启时。"
+
+msgid "System shutdown"
+msgstr "系统关机"
+
+msgid "Shutting down the system will power off your device safely."
+msgstr "安全停止运行进程并关闭设备电源。"
+
+msgid "Shutdown System"
+msgstr "立即关机"
+
+msgid "Confirm Reboot"
+msgstr "确认普通重启"
+
+msgid "Confirm Force Reboot"
+msgstr "确认强制重启"
+
+msgid "Are you absolutely sure you want to reboot the system?"
+msgstr "确定要重启路由器系统吗？"
+
+msgid "This will gracefully stop running services and restart your device."
+msgstr "系统将正常关闭所有正在运行的服务并重新启动设备。"
+
+msgid "Force reboot syncs filesystems and immediately triggers a kernel restart (reboot -f), bypassing service stop scripts. Use only when normal reboot hangs."
+msgstr "强制重启将在同步文件系统后直接由内核执行重启（reboot -f），跳过服务停止脚本，仅建议在普通重启无响应时使用。"
+
+msgid "Failed to trigger system reboot."
+msgstr "触发系统重启失败。"
+
+msgid "Rebooting…"
+msgstr "正在重启…"
+
+msgid "Waiting for device..."
+msgstr "正在等待设备重新上线…"
+
+msgid "Waiting for device... (%ds)"
+msgstr "正在等待设备重新上线…（%d 秒）"
+
+msgid "Device unreachable! Still waiting for device..."
+msgstr "暂未检测到设备恢复连接，仍在继续等待…"
+
+msgid "Reload Page"
+msgstr "刷新页面"
+
+msgid "Confirm Shutdown"
+msgstr "确认关机"
+
+msgid "Are you absolutely sure you want to shut down the system?"
+msgstr "确定要关闭路由器电源吗？"
+
+msgid "This will power off your device. You will need physical access or Wake-on-LAN / smart plug power cycling to turn it back on."
+msgstr "关机后设备将完全断电停止运行，需要手动按电源键、网络唤醒 (WoL) 或智能插座重新通电才能再次开机。"
+
+msgid "Failed to trigger system shutdown."
+msgstr "触发系统关机失败。"
+
+msgid "Shutting down..."
+msgstr "正在关机…"
+
+msgid "The system is shutting down. Wait until status LEDs turn off before disconnecting power."
+msgstr "系统正在安全关机，请等待机身状态指示灯熄灭后再断开电源。"
+
+msgid "RAM Release Schedule"
+msgstr "定期释放内存"
+
+msgid "Disabled"
+msgstr "未启用"
+
+msgid "Scheduled"
+msgstr "已启用计划"
+
+msgid "Enable automatic RAM release schedule"
+msgstr "启用定时自动释放内存"
+
+msgid "Time (24-hour HH:MM)"
+msgstr "执行时间（24 小时制 HH:MM）"
+
+msgid "Trigger Condition"
+msgstr "触发条件"
+
+msgid "Always run at scheduled time"
+msgstr "每次到达计划时间均执行"
+
+msgid "Only when available RAM < 20%"
+msgstr "仅当可用内存低于 20% 时执行"
+
+msgid "Only when available RAM < 30%"
+msgstr "仅当可用内存低于 30% 时执行"
+
+msgid "Only when available RAM < 50%"
+msgstr "仅当可用内存低于 50% 时执行"
+
+msgid "Release Mode"
+msgstr "释放模式"
+
+msgid "Days"
+msgstr "执行星期"
+
+msgid "Every Day"
+msgstr "每天"
+
+msgid "Weekdays"
+msgstr "工作日"
+
+msgid "Invalid time format. Please use HH:MM (24-hour format)."
+msgstr "时间格式无效，请使用 24 小时制 HH:MM（例如 03:00）。"
+
+msgid "Please select at least one day for scheduled RAM release."
+msgstr "请至少选择一天用于执行定时内存释放。"
+
+msgid "Failed to save schedule"
+msgstr "保存计划失败"
+
+msgid "RAM release schedule updated."
+msgstr "定时内存释放计划已更新并生效。"
+
+msgid "Save & Apply Schedule"
+msgstr "保存并应用计划"
+
+msgid "RAM Release Log"
+msgstr "内存释放日志"
+
+msgid "No log entries found"
+msgstr "暂无内存释放日志记录"
+
+msgid "Clear RAM release log?"
+msgstr "确定清除内存释放日志吗？"
+
+msgid "RAM release log cleared."
+msgstr "内存释放日志已清除。"
