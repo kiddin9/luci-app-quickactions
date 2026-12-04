@@ -4010,7 +4010,7 @@ return view.extend({
 			var enable = ss.option(form.Flag, 'enable', _('Enable')); enable.rmempty = false; enable.default = '1';
 			var stype = ss.option(form.ListValue, 'stype', _('Task Type'));
 			self.addTaskPlanTypes(stype);
-			stype.default = '1';
+			stype.rmempty = false; stype.default = '1';
 			var month = ss.option(form.Value, 'month', _('Month (1–12)')); month.rmempty = false; month.default = '*';
 			var week = ss.option(form.Value, 'week', _('Weekday (0–6)')); week.rmempty = false; week.default = '*';
 			var hour = ss.option(form.Value, 'hour', _('Hour (0–23)')); hour.rmempty = false; hour.default = '0';
@@ -4022,15 +4022,15 @@ return view.extend({
 			var lenable = ls.option(form.Flag, 'enable', _('Enable')); lenable.rmempty = false; lenable.default = '1';
 			var lstype = ls.option(form.ListValue, 'stype', _('Startup Type'));
 			self.addTaskPlanTypes(lstype);
-			lstype.default = '7';
-			var delay = ls.option(form.Value, 'delay', _('Startup Delay (seconds)')); delay.datatype = 'uinteger'; delay.default = '10';
+			lstype.rmempty = false; lstype.default = '7';
+			var delay = ls.option(form.Value, 'delay', _('Startup Delay (seconds)')); delay.datatype = 'uinteger'; delay.rmempty = false; delay.default = '10';
 
 			var gs = m.section(form.TypedSection, 'global', _('Custom Task Scripts'));
 			gs.anonymous = true;
 			var e1 = gs.option(form.TextValue, 'customscript', _('Edit Custom Script 1'), _('Shell commands executed for the "Custom Script 1" task type.'));
-			e1.rows = 4; e1.rmempty = false;
+			e1.rows = 4; e1.optional = true;
 			var e2 = gs.option(form.TextValue, 'customscript2', _('Edit Custom Script 2'), _('Shell commands executed for the "Custom Script 2" task type.'));
-			e2.rows = 4; e2.rmempty = false;
+			e2.rows = 4; e2.optional = true;
 
 			return m.render().then(function(formNode) {
 				var logPath = '/etc/quickactions-taskplan/taskplan.log';
