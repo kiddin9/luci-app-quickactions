@@ -487,14 +487,11 @@ var SetupWizardModule = baseclass.extend({
 			cur.lan_dns = toArray(cur.lan_dns);
 			cur.landing_page = normalizeLandingPath(cur.landing_page);
 
-			var wizardUnfinished = (uci.get('wizard', 'default', 'finished') !== '1' &&
-				uci.get('wizard', 'config', 'finished') !== '1');
-
 			var changed = self.fields.map(function(f) { return f.id; }).filter(function(id) {
 				return !isEqual(cur[id], self.initialValues[id]);
 			});
 
-			if (changed.length === 0 && !wizardUnfinished) {
+			if (changed.length === 0) {
 				notifyToast(null, _('There are no changes to apply'), 'info', 4000);
 				return false;
 			}
@@ -651,13 +648,11 @@ var SetupWizardModule = baseclass.extend({
 					safeUnset('luci', 'main', 'landing_page');
 			}
 
-			// J. Firmware upgrade notice, CoreMark & Wizard completion state
+			// J. Firmware upgrade notice & CoreMark
 			if (has(changed, 'autoupgrade_fm'))
 				uci.set('luci', 'main', 'autoupgrade_fm', cur.autoupgrade_fm);
 			if (has(changed, 'coremark'))
 				uci.set('wizard', 'default', 'coremark', cur.coremark);
-			if (wizardUnfinished)
-				uci.set('wizard', 'default', 'finished', '1');
 
 			self.initialValues = Object.assign({}, cur);
 
